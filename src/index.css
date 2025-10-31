@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #10243E;
+  --burgundy: #8E1F2F;
+  --light-navy: #1D3A5D;
+  --light-burgundy: #B14454;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --background: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+}
+
+html {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  background-color: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased text-gray-800;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #f8fafc;
+}
+
+@layer base {
+  h1 {
+    @apply text-2xl font-bold leading-tight md:text-3xl;
+  }
+  
+  h2 {
+    @apply text-xl font-bold leading-tight md:text-2xl;
+  }
+  
+  h3 {
+    @apply text-lg font-medium leading-snug md:text-xl;
+  }
+  
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50;
+  }
+  
+  .btn-primary {
+    @apply bg-[#10243E] text-white hover:bg-[#1D3A5D] focus:ring-[#10243E] hover:shadow-md transform transition-transform hover:scale-105 duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-[#8E1F2F] text-white hover:bg-[#B14454] focus:ring-[#8E1F2F] hover:shadow-md transform transition-transform hover:scale-105 duration-300;
+  }
+  
+  .btn-outline {
+    @apply border border-gray-300 bg-transparent hover:bg-gray-50 focus:ring-gray-500 hover:shadow-sm transition-all duration-300;
+  }
+  
+  .card {
+    @apply rounded-lg bg-white p-4 shadow-md transform transition-all duration-300 hover:shadow-lg;
+  }
+  
+  .input {
+    @apply w-full rounded-md border border-gray-300 px-3 py-2 text-sm placeholder-gray-400 focus:border-[#10243E] focus:outline-none focus:ring-1 focus:ring-[#10243E] transition-all duration-300;
+  }
+}
+
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Add line-clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Add aspect ratio utilities */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+/* Playful animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(14, 165, 233, 0.4);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Fun interactive effects */
+.interactive-card {
+  @apply transform transition-all duration-300 cursor-pointer;
+}
+
+.interactive-card:hover {
+  @apply -translate-y-2 shadow-lg;
+}
+
+.icon-bounce:hover svg {
+  animation: bounceIcon 0.5s ease;
+}
+
+@keyframes bounceIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Styled scrollbar for desktop */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.6);
+  }
+}
